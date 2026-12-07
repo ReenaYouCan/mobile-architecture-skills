@@ -1,0 +1,31 @@
+{
+  "name": "KMP Architecture Review: Find Shared-Code Bugs",
+  "summary": "Audits your Kotlin Multiplatform app's architecture and reports only proven problems, each with the exact file, what goes wrong, and how to fix it.",
+  "features": [
+    "Maps your KMP app's modules, layers and shared vs Android/iOS code",
+    "Finds bugs that pass tests: stale state, lost updates, leaked coroutines, missing DB migrations",
+    "Catches iOS-only Kotlin/Native problems before your users do",
+    "Double-checks every finding and drops anything it can't prove",
+    "Gives each problem a severity, the exact file and line, and a concrete fix",
+    "Ends with your top 3 next steps and effort estimates"
+  ],
+  "price": 7,
+  "keywords": [
+    "kotlin multiplatform",
+    "kmp",
+    "architecture review",
+    "code audit",
+    "compose multiplatform",
+    "coroutines",
+    "stateflow",
+    "kotlin native",
+    "ios",
+    "android"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project"
+  ],
+  "known_limitations": "Reads code only. It does not run the app on a device or measure runtime performance. Very large codebases are reviewed in depth on the 3–5 most important features, and the report says what was skipped.",
+  "sample_input": "Review the architecture of this KMP app and tell me what will hurt us before release.",
+  "version": "1.0"
+}

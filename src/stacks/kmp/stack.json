@@ -1,0 +1,146 @@
+{
+  "SLUG": "kmp",
+  "STACK": "Kotlin Multiplatform (Compose Multiplatform, Android + iOS)",
+  "STACK_SHORT": "KMP",
+  "DEPS_FILE": "(`gradle/libs.versions.toml` and each module's `build.gradle.kts`)",
+  "TRACE_PATH": "Composable screen → ViewModel `StateFlow<UiState>` → repository interface in `domain/` → implementation in `data/` (Ktor / Room or SQLDelight / DataStore) → `expect`/`actual` or DI-provided platform code in `androidMain`/`iosMain` → Koin module wiring",
+  "BUILD_CMD": "./gradlew :<androidApp>:assembleDebug",
+  "TEST_CMD": "./gradlew :<shared>:testAndroidHostTest",
+  "MAP_HINTS": "- KMP-specific: which flavour is it (shared Compose UI, or shared logic only)? What's in `commonMain` vs `androidMain`/`iosMain`? Which targets are configured? How do Swift callers consume Flows and suspend functions?",
+  "OPTION_HINTS": "KMP decisions usually weigh: shared vs platform-specific implementation (`expect`/`actual` vs interface + DI), library multiplatform support (all targets, or Android-only), the Kotlin/Native constraints, and how Swift will consume the API.",
+  "DESIGN_HINTS": "   KMP-specific: put logic in `commonMain` and keep `actual`s thin. Confirm every new library supports all targets. Plan the DB migration if the schema changes. Say how iOS consumes any new Flow or suspend API. Inject dispatchers and clocks.",
+  "BUILD_HINTS": "   KMP-specific: after any `expect`/`actual` or `commonMain` change, also run the iOS test target. Kotlin/Native catches things the JVM doesn't (initialisation order, unsupported APIs, test-name characters). In ViewModels, declare fields that `init` reads **above** `init`.",
+  "skills": {
+    "adr-writer": {
+      "description": "Writes Architecture Decision Records for Kotlin Multiplatform (KMP, Compose Multiplatform) apps from the real codebase: context, compared options, decision, consequences, mermaid diagram, matched to existing ADR style. Use when deciding or documenting a KMP architecture choice (shared vs platform code, persistence, sync, DI, navigation, modules). Not for routine changes.",
+      "listing": {
+        "name": "KMP Architecture Decision Record (ADR) Writer",
+        "summary": "Writes a clear Architecture Decision Record for your Kotlin Multiplatform app, based on your real code.",
+        "features": [
+          "Reads your KMP project and writes an ADR that names your real modules and classes",
+          "Compares 2–4 real options, including what each means for Android and iOS",
+          "Draws a diagram of the chosen design",
+          "Matches your existing ADR style and numbering, or starts a clean ADR folder",
+          "Lists the trade-offs and follow-up work honestly"
+        ],
+        "price": 3,
+        "keywords": [
+          "kotlin multiplatform",
+          "kmp",
+          "adr",
+          "architecture decision record",
+          "compose multiplatform",
+          "android",
+          "ios",
+          "software architecture",
+          "documentation"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project"
+        ],
+        "known_limitations": "Documents one decision per run. It does not change your code. Diagrams use mermaid, which renders on GitHub/GitLab and most Markdown viewers.",
+        "sample_input": "Write an ADR for moving our user ratings from local Room storage to Firestore sync with offline support."
+      }
+    },
+    "architecture-review": {
+      "description": "Audits a Kotlin Multiplatform (KMP / Compose Multiplatform) codebase for architecture problems and real bugs: commonMain vs platform boundaries, layering, StateFlow state, coroutines, Room/SQLDelight migrations, Kotlin/Native iOS pitfalls, Compose, platform parity. Every finding verified with file:line, failure scenario and fix. Use for 'review/audit our KMP app architecture' or a branch diff.",
+      "listing": {
+        "name": "KMP Architecture Review: Find Shared-Code Bugs",
+        "summary": "Audits your Kotlin Multiplatform app's architecture and reports only proven problems, each with the exact file, what goes wrong, and how to fix it.",
+        "features": [
+          "Maps your KMP app's modules, layers and shared vs Android/iOS code",
+          "Finds bugs that pass tests: stale state, lost updates, leaked coroutines, missing DB migrations",
+          "Catches iOS-only Kotlin/Native problems before your users do",
+          "Double-checks every finding and drops anything it can't prove",
+          "Gives each problem a severity, the exact file and line, and a concrete fix",
+          "Ends with your top 3 next steps and effort estimates"
+        ],
+        "price": 7,
+        "keywords": [
+          "kotlin multiplatform",
+          "kmp",
+          "architecture review",
+          "code audit",
+          "compose multiplatform",
+          "coroutines",
+          "stateflow",
+          "kotlin native",
+          "ios",
+          "android"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project"
+        ],
+        "known_limitations": "Reads code only. It does not run the app on a device or measure runtime performance. Very large codebases are reviewed in depth on the 3–5 most important features, and the report says what was skipped.",
+        "sample_input": "Review the architecture of this KMP app and tell me what will hurt us before release."
+      }
+    },
+    "feature-planner": {
+      "description": "Plans a feature for a Kotlin Multiplatform (KMP / Compose Multiplatform) app: spec with Given/When/Then acceptance criteria, a design that reuses the existing shared code, and ordered file-level tasks with tests, with approval stops between phases. Use for 'plan / spec / break down this feature' in a KMP app. Does not write code.",
+      "listing": {
+        "name": "KMP Feature Planner: Spec, Design and Tasks",
+        "summary": "Turns a feature idea into a spec, a design that fits your Kotlin Multiplatform code, and a step-by-step task list ready to build.",
+        "features": [
+          "Writes user stories and testable acceptance criteria, including loading, empty, error and offline states",
+          "Studies your existing code and reuses its patterns in the design",
+          "Plans what goes in shared code and what stays Android- or iOS-specific",
+          "Breaks the work into ordered tasks that keep the build green",
+          "Checks that every acceptance criterion is covered by a task",
+          "Stops for your approval after the spec and after the design"
+        ],
+        "price": 7,
+        "keywords": [
+          "kotlin multiplatform",
+          "kmp",
+          "feature planning",
+          "spec",
+          "acceptance criteria",
+          "task breakdown",
+          "compose multiplatform",
+          "technical design"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project"
+        ],
+        "known_limitations": "Plans only, it doesn't write code. Use the KMP Feature Builder to implement the plan.",
+        "sample_input": "Plan a setting that lets users hide titles they've already watched."
+      }
+    },
+    "feature-builder": {
+      "description": "Builds a feature end-to-end in a Kotlin Multiplatform (KMP / Compose Multiplatform) app: spec → design → per-task implementation with tests → Android build + iOS tests → self-review, with approval gates and no git commits. Use for 'build / implement / add this feature' in a KMP app where Gradle can run.",
+      "listing": {
+        "name": "KMP Feature Builder: Spec to Tested Code",
+        "summary": "Builds a feature in your Kotlin Multiplatform app from idea to tested, reviewed code, stopping for your approval at each key step.",
+        "features": [
+          "Writes the spec and design and waits for your OK before coding",
+          "Builds the feature one small task at a time, matching your code style",
+          "Writes tests for every acceptance criterion using your existing fakes",
+          "Runs the Android build and the iOS tests after each task and fixes failures",
+          "Reviews its own work and fixes serious problems before handing over",
+          "Never commits or pushes: you stay in control of git"
+        ],
+        "price": 15,
+        "keywords": [
+          "kotlin multiplatform",
+          "kmp",
+          "feature development",
+          "ai coding",
+          "compose multiplatform",
+          "tdd",
+          "android",
+          "ios",
+          "code generation"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project",
+          "JDK + Gradle",
+          "macOS + Xcode for iOS tests"
+        ],
+        "known_limitations": "It needs to run your Gradle build. Without macOS and Xcode it can't run the iOS tests and will say so. UI and accessibility details are listed for you to check by hand on a device.",
+        "sample_input": "Add a 'Hide watched titles' switch to Settings that stays in sync with the home screen filters."
+      }
+    }
+  },
+  "TRIAGE_GREPS": "`fallbackToDestructive`, `GlobalScope`, `runBlocking`, `catch (e: Exception)`, `MutableStateFlow` in public APIs, `koinInject`/`get()` in composables, `println`/`LogLevel.ALL`, `TODO`/`FIXME` in `actual` declarations",
+  "ENTRY_TRACE": "`AndroidManifest.xml` intent filters → `MainActivity` (`onCreate`/`onNewIntent`) → shared handler; iOS `Info.plist` URL types / entitlements → Swift `@main` (`.onOpenURL`) → exported Kotlin function → shared handler → navigation/state"
+}

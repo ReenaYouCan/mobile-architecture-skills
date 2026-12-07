@@ -1,0 +1,32 @@
+{
+  "name": "KMP Feature Builder: Spec to Tested Code",
+  "summary": "Builds a feature in your Kotlin Multiplatform app from idea to tested, reviewed code, stopping for your approval at each key step.",
+  "features": [
+    "Writes the spec and design and waits for your OK before coding",
+    "Builds the feature one small task at a time, matching your code style",
+    "Writes tests for every acceptance criterion using your existing fakes",
+    "Runs the Android build and the iOS tests after each task and fixes failures",
+    "Reviews its own work and fixes serious problems before handing over",
+    "Never commits or pushes: you stay in control of git"
+  ],
+  "price": 15,
+  "keywords": [
+    "kotlin multiplatform",
+    "kmp",
+    "feature development",
+    "ai coding",
+    "compose multiplatform",
+    "tdd",
+    "android",
+    "ios",
+    "code generation"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project",
+    "JDK + Gradle",
+    "macOS + Xcode for iOS tests"
+  ],
+  "known_limitations": "It needs to run your Gradle build. Without macOS and Xcode it can't run the iOS tests and will say so. UI and accessibility details are listed for you to check by hand on a device.",
+  "sample_input": "Add a 'Hide watched titles' switch to Settings that stays in sync with the home screen filters.",
+  "version": "1.0"
+}

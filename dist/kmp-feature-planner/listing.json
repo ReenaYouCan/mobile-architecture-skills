@@ -1,0 +1,29 @@
+{
+  "name": "KMP Feature Planner: Spec, Design and Tasks",
+  "summary": "Turns a feature idea into a spec, a design that fits your Kotlin Multiplatform code, and a step-by-step task list ready to build.",
+  "features": [
+    "Writes user stories and testable acceptance criteria, including loading, empty, error and offline states",
+    "Studies your existing code and reuses its patterns in the design",
+    "Plans what goes in shared code and what stays Android- or iOS-specific",
+    "Breaks the work into ordered tasks that keep the build green",
+    "Checks that every acceptance criterion is covered by a task",
+    "Stops for your approval after the spec and after the design"
+  ],
+  "price": 7,
+  "keywords": [
+    "kotlin multiplatform",
+    "kmp",
+    "feature planning",
+    "spec",
+    "acceptance criteria",
+    "task breakdown",
+    "compose multiplatform",
+    "technical design"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project"
+  ],
+  "known_limitations": "Plans only, it doesn't write code. Use the KMP Feature Builder to implement the plan.",
+  "sample_input": "Plan a setting that lets users hide titles they've already watched.",
+  "version": "1.0"
+}

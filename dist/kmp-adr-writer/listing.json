@@ -1,0 +1,29 @@
+{
+  "name": "KMP Architecture Decision Record (ADR) Writer",
+  "summary": "Writes a clear Architecture Decision Record for your Kotlin Multiplatform app, based on your real code.",
+  "features": [
+    "Reads your KMP project and writes an ADR that names your real modules and classes",
+    "Compares 2–4 real options, including what each means for Android and iOS",
+    "Draws a diagram of the chosen design",
+    "Matches your existing ADR style and numbering, or starts a clean ADR folder",
+    "Lists the trade-offs and follow-up work honestly"
+  ],
+  "price": 3,
+  "keywords": [
+    "kotlin multiplatform",
+    "kmp",
+    "adr",
+    "architecture decision record",
+    "compose multiplatform",
+    "android",
+    "ios",
+    "software architecture",
+    "documentation"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project"
+  ],
+  "known_limitations": "Documents one decision per run. It does not change your code. Diagrams use mermaid, which renders on GitHub/GitLab and most Markdown viewers.",
+  "sample_input": "Write an ADR for moving our user ratings from local Room storage to Firestore sync with offline support.",
+  "version": "1.0"
+}
