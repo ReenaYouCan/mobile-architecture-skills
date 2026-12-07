@@ -69,9 +69,10 @@
           "android"
         ],
         "requirements": [
-          "Kotlin Multiplatform project"
+          "Kotlin Multiplatform project",
+          "JDK + Gradle (to run the test baseline)"
         ],
-        "known_limitations": "Reads code only. It does not run the app on a device or measure runtime performance. Very large codebases are reviewed in depth on the 3–5 most important features, and the report says what was skipped.",
+        "known_limitations": "Doesn't change your code: it writes one report file. It runs your fast shared test task once, but it doesn't run the app on a device or measure runtime performance. On very large codebases it goes deep on the 3–5 most important features, and the report says what was skipped.",
         "sample_input": "Review the architecture of this KMP app and tell me what will hurt us before release."
       }
     },
