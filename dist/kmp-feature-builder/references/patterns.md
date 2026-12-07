@@ -4,7 +4,7 @@
 | Signal in existing screens | Pattern |
 |---|---|
 | `ViewModel` exposes one or more `StateFlow`s, and the UI calls named methods (`onRefresh()`, `setGenre()`) | **MVVM** |
-| A single `StateFlow<UiState>`, a sealed `Intent`/`Action`/`Event` type, one entry point (`onIntent()`/`dispatch()`/`process()`), and a reducer (`reduce(state, result)`) | **MVI** (also: Orbit MVI `container`, MVIKotlin `Store`, Decompose + MVIKotlin) |
+| **Required:** one entry point (`onIntent()`/`dispatch()`/`process()`) **and** a reducer (`reduce(state, result)`) or a store library. Usually also a single `StateFlow<UiState>` and a sealed `Intent`/`Action`. A sealed `UiEvent` for one-off events alone is **not** MVI. | **MVI** (also: Orbit MVI `container`, MVIKotlin `Store`, Decompose + MVIKotlin) |
 | A `Presenter` (often shared) holding a `View` interface reference and calling `view.showX()`, with the View implemented by the screen | **MVP** |
 | A `Component` (Decompose) with child stacks plus a `Value`/`StateFlow` model | Component-based. Review it with the MVVM rules plus the Decompose lifecycle |
 | Molecule / `@Composable` presenters returning a `Model` | Compose-presenter (Cash App style). Review it with the MVI rules |
@@ -13,7 +13,7 @@ Mixed codebases are common. Follow the pattern of the **newest screens** or the 
 
 ## MVVM rules
 1. **State ownership:** the ViewModel owns screen state. Expose `StateFlow<…>`, never `MutableStateFlow`/`MutableState` (keep a private `_state` with a public read-only `state`).
-2. **Prefer one immutable `UiState`** (a data class) over many independent flows, because separate flows can be observed in inconsistent combinations. Several flows are OK if they're truly independent.
+2. **Prefer one immutable `UiState`** (a data class) over many independent flows, because separate flows can be observed in inconsistent combinations. Several flows are fine if they're truly independent. **Flag this only when you can name a concrete inconsistent combination that can be rendered.**
 3. **No platform or UI types** in the ViewModel: no `Context`, `UIViewController`, `Painter`, `NavController`, `Color`, or string resources resolved to text. Expose semantic values, and let the UI map them.
 4. **The UI is dumb.** Composables render state and call ViewModel methods. No business rules, filtering, sorting or formatting logic in composables beyond trivial presentation.
 5. **Side effects** (network, DB, analytics) run in the ViewModel or below it, in `viewModelScope`, through repositories or use cases. Never in composition. In UI, only `LaunchedEffect` for UI-only effects.
@@ -44,5 +44,5 @@ Mixed codebases are common. Follow the pattern of the **newest screens** or the 
 - The presentation layer talks to **repositories or use cases**, never to `HttpClient`, DAOs or DataStore directly.
 - Domain models are not DTOs or DB entities.
 - No `GlobalScope`. `catch (e: Exception)` must rethrow `CancellationException`.
-- Navigation decisions come from presentation logic and are executed by the UI layer.
+- **Conditional or business-driven** navigation (after a save, after a login check) is decided in presentation logic and executed by the UI layer. Plain click → navigate lambdas in a NavHost are fine. Don't flag them.
 - Compose specifics: hoist state, keep parameters stable, use keys in lazy lists, and use `collectAsStateWithLifecycle()`.

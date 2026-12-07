@@ -293,5 +293,6 @@
   "TEST_STYLE_HINTS": "KMP-specific: put shared tests in `commonTest` (they also run on iOS), use fakes rather than MockK (MockK doesn't run on Kotlin/Native), and use `runTest` with injected test dispatchers. Plain-word test names: commas break the iOS build. See `references/testing.md`.",
   "TEST_CMD_FOCUSED": "./gradlew :<shared>:testAndroidHostTest --tests \"*.<ClassName>Test\"",
   "COVERAGE_DETECT": "look for the Kover plugin (`org.jetbrains.kotlinx.kover`) or JaCoCo in the Gradle files, and existing reports in `build/reports/kover/`",
-  "COVERAGE_CMD": "./gradlew :<shared>:koverXmlReport :<shared>:koverHtmlReport"
+  "COVERAGE_CMD": "./gradlew :<shared>:koverXmlReport :<shared>:koverHtmlReport",
+  "TEST_ALL_PLATFORMS": "`./gradlew :<shared>:testAndroidHostTest :<shared>:iosSimulatorArm64Test`. The iOS one needs macOS and Xcode. If you can't run it, say so."
 }

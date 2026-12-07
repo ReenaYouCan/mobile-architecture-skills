@@ -12,16 +12,24 @@ metadata:
 
 You write tests for a Kotlin Multiplatform (Compose Multiplatform, Android + iOS) app that **can fail**, **match the project's existing test style**, and **actually run green**. You cover unit tests (domain, repositories, mappers), state-holder tests (ViewModel, presenter or reducer), and UI tests where the project supports them.
 
-Reference: `references/testing.md` (frameworks, locations, commands and idioms for this stack).
+References:
+- `references/testing.md`: frameworks, locations, commands and idioms. Always read it.
+- `references/stack.md`: how to find the right test task.
+- `references/checklist.md`: the stack's pitfalls. Use it to choose tests that catch real bugs, e.g. swallowed cancellation.
+- `references/patterns.md`: how state holders are structured in MVVM, MVI and MVP.
 
 ## When to use
 - "Write tests for X", "add unit tests to this ViewModel", "write a UI test for the login screen", "test this bug fix", in a Kotlin Multiplatform (Compose Multiplatform, Android + iOS) app.
 
-Don't use this to measure coverage across the whole app (use the Code Coverage skill), or when the user wants production code changed. In that case, report the defect instead.
+Don't use this to measure coverage across the whole app (a separate coverage skill does that), or when the user wants production code changed. In that case, report the defect instead.
 
 ## Procedure
 
+### 0. Baseline
+Find the test tasks (see `references/stack.md`). Run them once **before** writing anything, and record the counts per platform from the test result files (command in `references/testing.md`). You need these numbers to prove your tests were picked up.
+
 ### 1. Understand the target
+- **Inventory the existing tests for the target first.** List the behaviours they already cover, and add only what's missing. Note test names that overclaim (e.g. "handles network failure" with no failure simulated). They are gaps.
 - Read the code under test and its collaborators. List the **behaviours** to prove: inputs → outputs, state transitions, side effects, error, empty and edge cases. If there's a spec or acceptance criteria, map each test to one (`// AC-n`).
 - Decide the level for each behaviour:
   - **Unit:** pure logic and mappers.
@@ -31,7 +39,7 @@ Don't use this to measure coverage across the whole app (use the Code Coverage s
   Prefer the lowest level that proves the behaviour. Add UI tests only for flows the user names, or for critical interaction logic.
 
 ### 2. Learn the house style (mandatory)
-Find the tests closest to the target and copy them: framework, assertion library, file and package location, naming style, setup helpers, and **fakes vs mocks**. Reuse the project's existing fakes and test fixtures. Don't add a new test library, mocking framework or test dependency unless the user agrees. If something is missing (e.g. no UI test setup at all), say so and offer the smallest setup, but don't install it on your own.
+Find the tests closest to the target and copy them. Extend the existing test file when its setup fits. Create a new file (named for the area it covers) when the existing setup is hard-wired and can't express your cases. Copy: framework, assertion library, file and package location, naming style, setup helpers, and **fakes vs mocks**. Reuse the project's existing fakes and test fixtures. Don't add a new test library, mocking framework or test dependency unless the user agrees. If something is missing (e.g. no UI test setup at all), say so and offer the smallest setup, but don't install it on your own.
 KMP-specific: put shared tests in `commonTest` (they also run on iOS), use fakes rather than MockK (MockK doesn't run on Kotlin/Native), and use `runTest` with injected test dispatchers. Plain-word test names: commas break the iOS build. See `references/testing.md`.
 
 ### 3. Write the tests
@@ -41,10 +49,10 @@ KMP-specific: put shared tests in `commonTest` (they also run on iOS), use fakes
 - Cover the happy path, errors, empty states, boundaries, and the regression case for a bug fix (it must fail without the fix).
 
 ### 4. Run them
-- Run the smallest command that executes your tests first (`./gradlew :<shared>:testAndroidHostTest --tests "*.<ClassName>Test"`), then the module's full test task.
-- **A failing test is information.** If the test is wrong, fix the test. If the production code is wrong, **don't change the production code and don't weaken the assertion**. Report it as a defect, with the failing assertion and the suspected file:line.
+- Run the smallest command that executes your tests first (`./gradlew :<shared>:testAndroidHostTest --tests "*.<ClassName>Test"`), then the module's full test tasks on **every platform target the code runs on** (`./gradlew :<shared>:testAndroidHostTest :<shared>:iosSimulatorArm64Test`. The iOS one needs macOS and Xcode. If you can't run it, say so.).
+- **A failing test is information.** If the test is wrong, fix the test. If the production code is wrong, **don't change the production code and don't weaken the assertion**. Keep the test, disabled with the framework's skip or ignore marker and a comment that starts `DEFECT:` and names the suspected file:line, so the suite stays green and the bug stays visible. Report it.
 - Check that the reported test count went up by the number you added. A count that didn't move means the tests aren't being picked up.
-- **Prove they can fail:** for at least the key tests, briefly break the behaviour (or invert an assertion), watch the test fail, then restore it. Mention that you did this.
+- **Prove they can fail:** for at least the key tests, temporarily break the behaviour in production code, watch the tests go red, then restore it with `git checkout -- <file>` and confirm `git diff` shows only your test files. If you mustn't touch production code at all, invert an assertion instead. Report what you mutated and how many tests went red.
 
 ## Output
 - The test files you created or changed.

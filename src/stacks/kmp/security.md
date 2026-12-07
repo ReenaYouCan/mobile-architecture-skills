@@ -1,10 +1,10 @@
 # Security in Kotlin Multiplatform: where to look
 
 ## Secrets & config
-- `local.properties`, `gradle.properties`, `*.properties` read by `build.gradle.kts` to generate `BuildConfig`/`Secrets` Kotlin objects. Check the **generated output** too (`build/generated/...`), and whether the generator falls back to hard-coded defaults (`?: "AIza…"`).
+- `local.properties`, `gradle.properties`, `*.properties` read by `build.gradle.kts` to generate `BuildConfig`/`Secrets` Kotlin objects. Check whether the generator falls back to hard-coded defaults (`?: "AIza…"`). **Everything generated into `commonMain` ships in the binary and is public.** Check what those keys unlock (paid or rate-limited APIs), and recommend a backend proxy.
 - `commonMain` constants, `iosApp/**/Info.plist`, `*.xcconfig`, `google-services.json`, `GoogleService-Info.plist`.
 - Keystores (`*.jks`, `*.keystore`) and `keystore.properties` must be in `.gitignore`. Check `git log --all -- '*.jks'` to see whether one was ever committed.
-- History scan: `git log -p --all -S 'BEGIN PRIVATE KEY'`, `-S 'sk_live_'`, `-S 'AKIA'`, `-S 'xox'`, `-S 'ghp_'`.
+- History scan: **use the bundled `scripts/secret_scan.py`**, which masks every value. Don't run `git log -p` on secrets yourself, because that would put the values into your context.
 - Public-by-design (don't flag unless unrestricted or misused): the Firebase `apiKey`/`projectId` in client config, Google Maps keys **with** app restrictions, OAuth client IDs.
 
 ## Storage (MASVS-STORAGE)
@@ -35,12 +35,18 @@
 - The app's handling of rule failures: swallowed errors hide broken sync.
 
 ## Code & build (MASVS-CODE / RESILIENCE)
-- Release `isDebuggable`, `isMinifyEnabled = false`, missing R8 rules for serialization (crashes rather than security, but it ships).
+- Release `isDebuggable`, or `isMinifyEnabled = false` (unobfuscated code makes keys and logic easy to extract).
 - Dependencies: check `libs.versions.toml` versions of OkHttp, Ktor, kotlinx.serialization and Firebase against known CVEs you are aware of. Name the advisory only if you're confident; otherwise recommend running a dependency scanner.
 - Raw SQL with string concatenation (`@RawQuery`, SQLDelight dynamic queries).
-- Kotlin/Native: `@Throws` missing on functions called from Swift (an unhandled exception crashes the app, which is a DoS vector through crafted input).
+
+## In-repo Ktor server
+- Routes that accept a user or document ID from the request and build backend URLs or queries without validation or encoding (`"$base/ratings/$userId"`).
+- No auth on write endpoints. CORS `anyHost()`. `CallLogging` at a level that logs bodies or tokens. `StatusPages` returning exception messages.
+
+## CI/CD
+- `.github/workflows/*`: secrets with `|| ''` fallbacks that build a broken or unsigned release silently. Third-party actions pinned to tags instead of SHAs in jobs that receive `PLAY_STORE_JSON_KEY` or signing secrets. Release artifacts produced on `pull_request` from forks.
 
 ## Privacy
 - Analytics events carrying PII (emails, free text, precise location). Ad/attribution SDKs.
-- Play Data safety and the App Store privacy label vs. what the code sends. iOS `PrivacyInfo.xcprivacy` (required-reason APIs: `UserDefaults`, file timestamps, system boot time, disk space).
+- Play Data safety and the App Store privacy label vs. what the code sends. Firebase Analytics adds the `AD_ID` permission. Check the merged manifest (`build/intermediates/merged_manifests/`, if it was built) or the dependency list. Check whether account or data deletion is offered when user data is stored server-side. iOS `PrivacyInfo.xcprivacy` (required-reason APIs: `UserDefaults`, file timestamps, system boot time, disk space).
 - Permission usage strings (`NS*UsageDescription`) that match the actual use.

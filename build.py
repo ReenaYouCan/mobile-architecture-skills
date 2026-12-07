@@ -34,6 +34,7 @@ TEMPLATES_FOR = {
     "security-check": [],
     "code-coverage": [],
 }
+SCRIPTS_FOR = {"security-check": ["secret_scan.py"], "code-coverage": ["coverage_summary.py"]}
 MAX_PACKAGE_BYTES = 5 * 1024 * 1024
 LINK = re.compile(r"https?://|www\.")
 
@@ -136,6 +137,9 @@ def build_stack(stack, errors):
         shutil.copy(sdir / "checklist.md", out / "references" / "checklist.md")
         for ref in EXTRA_REFS.get(skill, []):
             shutil.copy(sdir / ref, out / "references" / ref)
+        for script in SCRIPTS_FOR.get(skill, []):
+            (out / "scripts").mkdir(exist_ok=True)
+            shutil.copy(SRC / "scripts" / script, out / "scripts" / script)
         for t in TEMPLATES_FOR[skill]:
             shutil.copy(SRC / "templates" / t, out / "references" / "templates" / t)
         if not TEMPLATES_FOR[skill]:
