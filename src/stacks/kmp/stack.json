@@ -74,7 +74,8 @@
         ],
         "known_limitations": "Doesn't change your code: it writes one report file. It runs your fast shared test task once, but it doesn't run the app on a device or measure runtime performance. On very large codebases it goes deep on the 3–5 most important features, and the report says what was skipped.",
         "sample_input": "Review the architecture of this KMP app and tell me what will hurt us before release."
-      }
+      },
+      "compatibility": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read and a terminal to run the Gradle test task once."
     },
     "feature-planner": {
       "description": "Plans a feature for a Kotlin Multiplatform (KMP / Compose Multiplatform) app: spec with Given/When/Then acceptance criteria, a design that reuses the existing shared code, and ordered file-level tasks with tests, with approval stops between phases. Use for 'plan / spec / break down this feature' in a KMP app. Does not write code.",
@@ -139,9 +140,11 @@
         ],
         "known_limitations": "It needs to run your Gradle build. Without macOS and Xcode it can't run the iOS tests and will say so. UI and accessibility details are listed for you to check by hand on a device.",
         "sample_input": "Add a 'Hide watched titles' switch to Settings that stays in sync with the home screen filters."
-      }
+      },
+      "compatibility": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write and a terminal; JDK + Gradle; macOS + Xcode for iOS tests."
     }
   },
   "TRIAGE_GREPS": "`fallbackToDestructive`, `GlobalScope`, `runBlocking`, `catch (e: Exception)`, `MutableStateFlow` in public APIs, `koinInject`/`get()` in composables, `println`/`LogLevel.ALL`, `TODO`/`FIXME` in `actual` declarations",
-  "ENTRY_TRACE": "`AndroidManifest.xml` intent filters → `MainActivity` (`onCreate`/`onNewIntent`) → shared handler; iOS `Info.plist` URL types / entitlements → Swift `@main` (`.onOpenURL`) → exported Kotlin function → shared handler → navigation/state"
+  "ENTRY_TRACE": "`AndroidManifest.xml` intent filters → `MainActivity` (`onCreate`/`onNewIntent`) → shared handler; iOS `Info.plist` URL types / entitlements → Swift `@main` (`.onOpenURL`) → exported Kotlin function → shared handler → navigation/state",
+  "COMPATIBILITY": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write in a Kotlin Multiplatform project."
 }

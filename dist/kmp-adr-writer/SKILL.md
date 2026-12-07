@@ -1,7 +1,11 @@
 ---
 name: kmp-adr-writer
 description: "Writes Architecture Decision Records for Kotlin Multiplatform (KMP, Compose Multiplatform) apps from the real codebase: context, compared options, decision, consequences, mermaid diagram, matched to existing ADR style. Use when deciding or documenting a KMP architecture choice (shared vs platform code, persistence, sync, DI, navigation, modules). Not for routine changes."
-version: 1.0
+license: "Proprietary. Licensed to the purchaser for use in their own projects."
+compatibility: "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write in a Kotlin Multiplatform project."
+metadata:
+  version: "1.0"
+  author: Reena Rote
 ---
 
 # KMP ADR Writer

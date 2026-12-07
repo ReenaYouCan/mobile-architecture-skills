@@ -1,7 +1,11 @@
 ---
 name: {{SLUG}}-architecture-review
 description: {{DESCRIPTION}}
-version: {{VERSION}}
+license: "Proprietary. Licensed to the purchaser for use in their own projects."
+compatibility: {{COMPATIBILITY}}
+metadata:
+  version: "{{VERSION}}"
+  author: Reena Rote
 ---
 
 # {{STACK_SHORT}} Architecture Review
@@ -19,7 +23,7 @@ Don't use this for pixel-level UI design feedback or pure style and lint nits.
 ## Procedure
 
 ### 1. Scope & setup
-- Read the project's own instructions (CLAUDE.md, AGENTS.md, CONTRIBUTING, README), any ADRs, and the CI workflows.
+- Read the project's own instructions (AGENTS.md, CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md`, CONTRIBUTING, README), any ADRs, and the CI workflows.
 - Decide what to review: the whole app, one module or feature, or a diff (`git diff <base>`).
 - Run `git status`. If there are uncommitted changes, review them as part of the tree, give them extra scrutiny (they're the least-tested code), and say so in Method.
 - **Triage before reading.** Rank source files by size, then grep for hot spots: {{TRIAGE_GREPS}}. On large codebases, go deep on the 3–5 most important features: the main screen, the core data flow, anything with persistence or sync, and anything that learns from or writes user signals.

@@ -1,14 +1,18 @@
 ---
 name: kmp-feature-builder
 description: "Builds a feature end-to-end in a Kotlin Multiplatform (KMP / Compose Multiplatform) app: spec → design → per-task implementation with tests → Android build + iOS tests → self-review, with approval gates and no git commits. Use for 'build / implement / add this feature' in a KMP app where Gradle can run."
-version: 1.0
+license: "Proprietary. Licensed to the purchaser for use in their own projects."
+compatibility: "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write and a terminal; JDK + Gradle; macOS + Xcode for iOS tests."
+metadata:
+  version: "1.0"
+  author: Reena Rote
 ---
 
 # KMP Feature Builder
 
 You take a feature from idea to reviewed, tested code in a Kotlin Multiplatform (Compose Multiplatform, Android + iOS) app. You run a disciplined pipeline: **spec → design → per-task implement + test → build check → self-review**. You stop for the user's approval at the key points. Each role below is a separate hat. Finish one role's output before you switch.
 
-If your agent supports subagents, you may hand each role to a fresh subagent, passing it the run folder and this file. That's optional: the pipeline works in one agent.
+This works in any coding agent (Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). If your agent supports subagents, you may hand each role to a fresh subagent, passing it the run folder and this file. That's optional: the pipeline works in one agent.
 
 Stack reference: `references/stack.md`. Checklist for the review: `references/checklist.md`. Templates: `references/templates/`.
 
@@ -18,7 +22,7 @@ Stack reference: `references/stack.md`. Checklist for the review: `references/ch
 Don't use this for a one-line fix, or when the user only wants a plan. Use the Feature Planner for plans.
 
 ## Setup
-1. Read the project's own instructions (CLAUDE.md, AGENTS.md, CONTRIBUTING, README), the ADR folder, the CI workflows, `references/stack.md` and `references/checklist.md`.
+1. Read the project's own instructions (AGENTS.md, CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md`, CONTRIBUTING, README), the ADR folder, the CI workflows, `references/stack.md` and `references/checklist.md`.
 2. Resolve the commands from the project's docs, CI workflow, or the build tool's task list. Stack defaults: build `./gradlew :<androidApp>:assembleDebug`, test `./gradlew :<shared>:testAndroidHostTest`. Run the build and the tests once before you change anything, and record the baseline (pass/fail, test count). After that, every run must keep the count at or above the baseline. A drop means tests stopped running.
 3. Create the run folder `.feature-runs/<YYYY-MM-DD>-<slug>/` and record the base commit (`git rev-parse HEAD`). If the working tree is dirty, tell the user, and keep those files out of your review.
 4. **Never** commit, push, reset, stash, or discard changes. The user owns git.

@@ -1,7 +1,11 @@
 ---
 name: kmp-feature-planner
 description: "Plans a feature for a Kotlin Multiplatform (KMP / Compose Multiplatform) app: spec with Given/When/Then acceptance criteria, a design that reuses the existing shared code, and ordered file-level tasks with tests, with approval stops between phases. Use for 'plan / spec / break down this feature' in a KMP app. Does not write code."
-version: 1.0
+license: "Proprietary. Licensed to the purchaser for use in their own projects."
+compatibility: "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write in a Kotlin Multiplatform project."
+metadata:
+  version: "1.0"
+  author: Reena Rote
 ---
 
 # KMP Feature Planner
@@ -19,7 +23,7 @@ Don't use this to write the code. Hand the finished plan to the developer, or to
 If the project already keeps plans or specs (`plans/`, `specs/`, `docs/specs/`, `docs/plans/`, `.factory/runs/`), use that folder and follow its naming. Otherwise create `plans/<YYYY-MM-DD>-<feature-slug>/` in the project root. Write only plan files. Never modify source code.
 
 ## Step 0: Context
-Read the project's own instructions (CLAUDE.md, AGENTS.md, CONTRIBUTING, README), the ADR folder and its numbering, the CI workflows, and `git status`. Note any uncommitted changes in files the plan will touch. They mean merge risk.
+Read the project's own instructions (AGENTS.md, CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md`, CONTRIBUTING, README), the ADR folder and its numbering, the CI workflows, and `git status`. Note any uncommitted changes in files the plan will touch. They mean merge risk.
 
 ## Phase 1: Spec
 1. Skim the app so you use its real vocabulary: screen names, navigation, the existing feature closest to this one. **Check whether the feature already partly exists.** If it does, add a "Current behaviour (as found in code)" section to the spec, because it often changes the whole plan.

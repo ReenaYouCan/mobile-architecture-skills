@@ -57,6 +57,36 @@ def check_listing(where, listing, description, errors):
         errors.append(f"{where}: SKILL.md description over 1024 chars ({len(description)})")
 
 
+ALLOWED_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+
+def check_spec(where, out, body, errors):
+    """Agent Skills standard (agentskills.io): what Codex, Claude Code, Gemini CLI and Copilot load."""
+    m = re.match(r"^---\n(.*?)\n---\n", body, re.S)
+    if not m:
+        errors.append(f"{where}: SKILL.md has no frontmatter")
+        return
+    top = {}
+    for line in m.group(1).splitlines():
+        if line and not line.startswith(" "):
+            k, _, v = line.partition(":")
+            top[k.strip()] = v.strip()
+    extra = set(top) - ALLOWED_KEYS
+    if extra:
+        errors.append(f"{where}: non-standard frontmatter keys {sorted(extra)} (put them under metadata)")
+    name = top.get("name", "")
+    if not NAME_RE.match(name) or len(name) > 64:
+        errors.append(f"{where}: name {name!r} must be lowercase-hyphenated, at most 64 chars")
+    if name != out.name:
+        errors.append(f"{where}: name {name!r} must match folder {out.name!r}")
+    for key, limit in (("description", 1024), ("compatibility", 500)):
+        raw = top.get(key, "")
+        val = json.loads(raw) if raw.startswith('"') else raw
+        if not val or len(val) > limit:
+            errors.append(f"{where}: {key} missing or over {limit} chars")
+
+
 def build_stack(stack, errors):
     sdir = SRC / "stacks" / stack
     cfg = json.loads((sdir / "stack.json").read_text())
@@ -68,6 +98,7 @@ def build_stack(stack, errors):
         values = {k: v for k, v in cfg.items() if isinstance(v, str)}
         # JSON string == valid YAML double-quoted scalar; descriptions contain ": " which breaks plain YAML.
         values.update(DESCRIPTION=json.dumps(meta["description"], ensure_ascii=False),
+                      COMPATIBILITY=json.dumps(meta.get("compatibility", cfg.get("COMPATIBILITY", "")), ensure_ascii=False),
                       VERSION=VERSION, EXAMPLE=examples.get(skill, ""))
         if not values["EXAMPLE"]:
             errors.append(f"{where}: no '## {skill}' section in examples.md")
@@ -83,6 +114,10 @@ def build_stack(stack, errors):
             shutil.rmtree(out)
         (out / "references" / "templates").mkdir(parents=True)
         (out / "SKILL.md").write_text(body)
+        check_spec(where, out, body, errors)
+        install = (SRC / "INSTALL.md").read_text()
+        install = install.replace("{{NAME}}", out.name).replace("{{SAMPLE}}", meta["listing"]["sample_input"])
+        (out / "INSTALL.md").write_text(install)
         shutil.copy(sdir / "profile.md", out / "references" / "stack.md")
         shutil.copy(sdir / "checklist.md", out / "references" / "checklist.md")
         for t in TEMPLATES_FOR[skill]:

@@ -1,7 +1,11 @@
 ---
 name: kmp-architecture-review
 description: "Audits a Kotlin Multiplatform (KMP / Compose Multiplatform) codebase for architecture problems and real bugs: commonMain vs platform boundaries, layering, StateFlow state, coroutines, Room/SQLDelight migrations, Kotlin/Native iOS pitfalls, Compose, platform parity. Every finding verified with file:line, failure scenario and fix. Use for 'review/audit our KMP app architecture' or a branch diff."
-version: 1.0
+license: "Proprietary. Licensed to the purchaser for use in their own projects."
+compatibility: "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read and a terminal to run the Gradle test task once."
+metadata:
+  version: "1.0"
+  author: Reena Rote
 ---
 
 # KMP Architecture Review
@@ -19,7 +23,7 @@ Don't use this for pixel-level UI design feedback or pure style and lint nits.
 ## Procedure
 
 ### 1. Scope & setup
-- Read the project's own instructions (CLAUDE.md, AGENTS.md, CONTRIBUTING, README), any ADRs, and the CI workflows.
+- Read the project's own instructions (AGENTS.md, CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md`, CONTRIBUTING, README), any ADRs, and the CI workflows.
 - Decide what to review: the whole app, one module or feature, or a diff (`git diff <base>`).
 - Run `git status`. If there are uncommitted changes, review them as part of the tree, give them extra scrutiny (they're the least-tested code), and say so in Method.
 - **Triage before reading.** Rank source files by size, then grep for hot spots: `fallbackToDestructive`, `GlobalScope`, `runBlocking`, `catch (e: Exception)`, `MutableStateFlow` in public APIs, `koinInject`/`get()` in composables, `println`/`LogLevel.ALL`, `TODO`/`FIXME` in `actual` declarations. On large codebases, go deep on the 3–5 most important features: the main screen, the core data flow, anything with persistence or sync, and anything that learns from or writes user signals.

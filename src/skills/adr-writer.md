@@ -1,7 +1,11 @@
 ---
 name: {{SLUG}}-adr-writer
 description: {{DESCRIPTION}}
-version: {{VERSION}}
+license: "Proprietary. Licensed to the purchaser for use in their own projects."
+compatibility: {{COMPATIBILITY}}
+metadata:
+  version: "{{VERSION}}"
+  author: Reena Rote
 ---
 
 # {{STACK_SHORT}} ADR Writer
