@@ -1,0 +1,32 @@
+{
+  "name": "KMP Code Review: MVVM, MVI and MVP Checks",
+  "summary": "Reviews your Kotlin Multiplatform pull requests and checks they follow your app's MVVM, MVI or MVP pattern, with exact fixes.",
+  "features": [
+    "Detects whether your app uses MVVM, MVI or MVP and shows the evidence",
+    "Reviews your branch or PR for bugs first, then for pattern violations",
+    "Catches exposed mutable state, logic in views, impure reducers and leaked presenters",
+    "Checks coroutines, lifecycle and iOS-only Kotlin/Native pitfalls in the change",
+    "Drops anything it can't back with a concrete scenario",
+    "Gives a clear verdict with file, line and a suggested fix for each issue"
+  ],
+  "price": 5,
+  "keywords": [
+    "kotlin multiplatform",
+    "kmp",
+    "code review",
+    "pull request review",
+    "mvvm",
+    "mvi",
+    "mvp",
+    "viewmodel",
+    "compose multiplatform",
+    "clean architecture"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project",
+    "Git"
+  ],
+  "known_limitations": "Reviews code changes, not the whole app (use the KMP Architecture Review for that). It doesn't run the app. It suggests fixes but doesn't edit code unless you ask.",
+  "sample_input": "Review my branch against main. We use MVI.",
+  "version": "1.0"
+}

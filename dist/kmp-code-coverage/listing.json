@@ -1,0 +1,31 @@
+{
+  "name": "KMP Code Coverage: Find Risky Untested Code",
+  "summary": "Measures your Kotlin Multiplatform test coverage and shows which untested code is actually risky, with a plan to fix it.",
+  "features": [
+    "Sets up or uses Kover to measure line and branch coverage",
+    "Leaves out generated code fairly and tells you what it excluded",
+    "Ranks gaps by risk: important, complex, often-changed or bug-prone code",
+    "Points out code that can't be tested without a refactor",
+    "Can write tests for the riskiest gaps and show before and after numbers",
+    "Proposes a CI coverage gate that only ratchets up"
+  ],
+  "price": 5,
+  "keywords": [
+    "code coverage",
+    "kover",
+    "kotlin multiplatform",
+    "kmp",
+    "test coverage",
+    "jacoco",
+    "ci",
+    "quality gate",
+    "unit tests"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project",
+    "JDK + Gradle"
+  ],
+  "known_limitations": "Kover measures JVM/Android test runs. There's no Kotlin/Native (iOS) coverage, so shared code is measured through its JVM tests. It asks before changing build files or CI.",
+  "sample_input": "What's our test coverage and where are we most at risk?",
+  "version": "1.0"
+}

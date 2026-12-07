@@ -142,9 +142,156 @@
         "sample_input": "Add a 'Hide watched titles' switch to Settings that stays in sync with the home screen filters."
       },
       "compatibility": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write and a terminal; JDK + Gradle; macOS + Xcode for iOS tests."
+    },
+    "code-review": {
+      "description": "Reviews Kotlin Multiplatform (KMP / Compose Multiplatform) code changes like a strict senior reviewer: detects whether the app uses MVVM, MVI or MVP and checks the diff follows it (state ownership, single source of truth, pure reducers, view/presenter lifecycle), plus correctness, coroutines, layering and Kotlin/Native pitfalls. Use for 'review this PR/branch/diff', 'is this proper MVI', 'check my ViewModel'.",
+      "compatibility": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs git and file read.",
+      "listing": {
+        "name": "KMP Code Review: MVVM, MVI and MVP Checks",
+        "summary": "Reviews your Kotlin Multiplatform pull requests and checks they follow your app's MVVM, MVI or MVP pattern, with exact fixes.",
+        "features": [
+          "Detects whether your app uses MVVM, MVI or MVP and shows the evidence",
+          "Reviews your branch or PR for bugs first, then for pattern violations",
+          "Catches exposed mutable state, logic in views, impure reducers and leaked presenters",
+          "Checks coroutines, lifecycle and iOS-only Kotlin/Native pitfalls in the change",
+          "Drops anything it can't back with a concrete scenario",
+          "Gives a clear verdict with file, line and a suggested fix for each issue"
+        ],
+        "price": 5,
+        "keywords": [
+          "kotlin multiplatform",
+          "kmp",
+          "code review",
+          "pull request review",
+          "mvvm",
+          "mvi",
+          "mvp",
+          "viewmodel",
+          "compose multiplatform",
+          "clean architecture"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project",
+          "Git"
+        ],
+        "known_limitations": "Reviews code changes, not the whole app (use the KMP Architecture Review for that). It doesn't run the app. It suggests fixes but doesn't edit code unless you ask.",
+        "sample_input": "Review my branch against main. We use MVI."
+      }
+    },
+    "test-writer": {
+      "description": "Writes unit, ViewModel/presenter/reducer and Compose UI tests for Kotlin Multiplatform (KMP) apps in the project's existing style: commonTest with fakes (no MockK on iOS), runTest dispatchers, Kotlin/Native-safe names. Runs them, proves they can fail, never weakens tests to pass, reports production defects. Use for 'write tests for X', 'add unit/UI tests'.",
+      "compatibility": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write and a terminal; JDK + Gradle (macOS + Xcode to also run iOS tests).",
+      "listing": {
+        "name": "KMP Test Writer: Unit, ViewModel and UI Tests",
+        "summary": "Writes real unit, ViewModel and UI tests for your Kotlin Multiplatform app in your project's own style, and runs them green.",
+        "features": [
+          "Writes unit, ViewModel, presenter or reducer, and Compose UI tests",
+          "Copies your existing test style and reuses your fakes and helpers",
+          "Covers errors, empty states and edge cases, not just the happy path",
+          "Runs the tests and proves the key ones can actually fail",
+          "Never weakens a test to make it pass: it reports real bugs instead",
+          "Keeps tests safe for iOS (Kotlin/Native) as well as Android"
+        ],
+        "price": 7,
+        "keywords": [
+          "kotlin multiplatform",
+          "kmp",
+          "unit tests",
+          "ui tests",
+          "viewmodel tests",
+          "compose ui test",
+          "test automation",
+          "tdd",
+          "kotlin test",
+          "coroutines test"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project",
+          "JDK + Gradle"
+        ],
+        "optional_requirements": [
+          "macOS + Xcode (iOS tests)",
+          "Android emulator (instrumented UI tests)"
+        ],
+        "known_limitations": "It won't add new test libraries without asking. Instrumented Android UI tests need an emulator, and iOS tests need macOS with Xcode. It doesn't change production code: it reports defects instead.",
+        "sample_input": "Write unit tests for RecipeListViewModel, covering loading, error and empty states."
+      }
+    },
+    "security-check": {
+      "description": "Static security and privacy audit of a Kotlin Multiplatform (KMP) app organised by OWASP MASVS: secrets in code and git history, insecure storage (DataStore/NSUserDefaults vs Keychain/Keystore), Ktor/OkHttp/Darwin network config, exported components and deep links, WebViews, backend rules (Firestore/Supabase), release config, privacy labels. Never prints secret values. Use for 'security review', 'safe to release?'.",
+      "compatibility": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs git and file read.",
+      "listing": {
+        "name": "KMP Security Check: OWASP MASVS Audit",
+        "summary": "Audits your Kotlin Multiplatform app for leaked secrets, insecure storage and network setup, and open backend rules before release.",
+        "features": [
+          "Finds leaked keys in your code and git history, without ever showing their values",
+          "Checks token and data storage on both Android and iOS",
+          "Reviews network security, deep links, exported components and WebViews",
+          "Audits Firestore or Supabase rules the app relies on",
+          "Compares what your code collects with your store privacy labels",
+          "Gives a ship / fix-first verdict with each issue, its risk and the fix"
+        ],
+        "price": 7,
+        "keywords": [
+          "mobile security",
+          "owasp masvs",
+          "kotlin multiplatform",
+          "kmp",
+          "security audit",
+          "secrets scan",
+          "firestore rules",
+          "android security",
+          "ios security",
+          "privacy"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project",
+          "Git"
+        ],
+        "known_limitations": "A static review of code and config. It doesn't attack live servers, run a penetration test or decompile binaries. Server code outside the repo isn't covered. It names known vulnerable dependency versions only when sure, and otherwise recommends a dependency scanner.",
+        "sample_input": "Run a security check before we release to the App Store and Play Store."
+      }
+    },
+    "code-coverage": {
+      "description": "Measures test coverage in Kotlin Multiplatform (KMP) apps with Kover (sets it up if asked), excludes generated code, and ranks gaps by risk (criticality, complexity, churn, bug history) instead of raw percentage. Optionally writes tests for the riskiest gaps and adds a CI coverage ratchet. Use for 'what's our coverage', 'set up coverage', 'add a coverage gate'.",
+      "compatibility": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write and a terminal; JDK + Gradle.",
+      "listing": {
+        "name": "KMP Code Coverage: Find Risky Untested Code",
+        "summary": "Measures your Kotlin Multiplatform test coverage and shows which untested code is actually risky, with a plan to fix it.",
+        "features": [
+          "Sets up or uses Kover to measure line and branch coverage",
+          "Leaves out generated code fairly and tells you what it excluded",
+          "Ranks gaps by risk: important, complex, often-changed or bug-prone code",
+          "Points out code that can't be tested without a refactor",
+          "Can write tests for the riskiest gaps and show before and after numbers",
+          "Proposes a CI coverage gate that only ratchets up"
+        ],
+        "price": 5,
+        "keywords": [
+          "code coverage",
+          "kover",
+          "kotlin multiplatform",
+          "kmp",
+          "test coverage",
+          "jacoco",
+          "ci",
+          "quality gate",
+          "unit tests"
+        ],
+        "requirements": [
+          "Kotlin Multiplatform project",
+          "JDK + Gradle"
+        ],
+        "known_limitations": "Kover measures JVM/Android test runs. There's no Kotlin/Native (iOS) coverage, so shared code is measured through its JVM tests. It asks before changing build files or CI.",
+        "sample_input": "What's our test coverage and where are we most at risk?"
+      }
     }
   },
   "TRIAGE_GREPS": "`fallbackToDestructive`, `GlobalScope`, `runBlocking`, `catch (e: Exception)`, `MutableStateFlow` in public APIs, `koinInject`/`get()` in composables, `println`/`LogLevel.ALL`, `TODO`/`FIXME` in `actual` declarations",
   "ENTRY_TRACE": "`AndroidManifest.xml` intent filters → `MainActivity` (`onCreate`/`onNewIntent`) → shared handler; iOS `Info.plist` URL types / entitlements → Swift `@main` (`.onOpenURL`) → exported Kotlin function → shared handler → navigation/state",
-  "COMPATIBILITY": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write in a Kotlin Multiplatform project."
+  "COMPATIBILITY": "Any coding agent with Agent Skills support (OpenAI Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). Needs file read/write in a Kotlin Multiplatform project.",
+  "TEST_STYLE_HINTS": "KMP-specific: put shared tests in `commonTest` (they also run on iOS), use fakes rather than MockK (MockK doesn't run on Kotlin/Native), and use `runTest` with injected test dispatchers. Plain-word test names: commas break the iOS build. See `references/testing.md`.",
+  "TEST_CMD_FOCUSED": "./gradlew :<shared>:testAndroidHostTest --tests \"*.<ClassName>Test\"",
+  "COVERAGE_DETECT": "look for the Kover plugin (`org.jetbrains.kotlinx.kover`) or JaCoCo in the Gradle files, and existing reports in `build/reports/kover/`",
+  "COVERAGE_CMD": "./gradlew :<shared>:koverXmlReport :<shared>:koverHtmlReport"
 }

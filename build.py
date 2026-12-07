@@ -12,13 +12,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 VERSION = "1.0"
-SKILLS = ["adr-writer", "architecture-review", "feature-planner", "feature-builder"]
-STACK_FILES = ["stack.json", "profile.md", "checklist.md", "examples.md"]
+SKILLS = ["adr-writer", "architecture-review", "feature-planner", "feature-builder",
+          "code-review", "test-writer", "security-check", "code-coverage"]
+STACK_FILES = ["stack.json", "profile.md", "checklist.md", "examples.md",
+               "patterns.md", "testing.md", "security.md", "coverage.md"]
+# Extra stack reference files shipped per skill (copied as references/<file>).
+EXTRA_REFS = {
+    "code-review": ["patterns.md"],
+    "test-writer": ["testing.md", "patterns.md"],
+    "security-check": ["security.md"],
+    "code-coverage": ["coverage.md", "testing.md"],
+    "feature-builder": ["testing.md", "patterns.md"],
+}
 TEMPLATES_FOR = {
     "adr-writer": ["adr.md"],
     "architecture-review": [],
     "feature-planner": ["spec.md", "design.md", "tasks.md"],
     "feature-builder": ["spec.md", "design.md", "tasks.md", "adr.md"],
+    "code-review": [],
+    "test-writer": [],
+    "security-check": [],
+    "code-coverage": [],
 }
 MAX_PACKAGE_BYTES = 5 * 1024 * 1024
 LINK = re.compile(r"https?://|www\.")
@@ -120,6 +134,8 @@ def build_stack(stack, errors):
         (out / "INSTALL.md").write_text(install)
         shutil.copy(sdir / "profile.md", out / "references" / "stack.md")
         shutil.copy(sdir / "checklist.md", out / "references" / "checklist.md")
+        for ref in EXTRA_REFS.get(skill, []):
+            shutil.copy(sdir / ref, out / "references" / ref)
         for t in TEMPLATES_FOR[skill]:
             shutil.copy(SRC / "templates" / t, out / "references" / "templates" / t)
         if not TEMPLATES_FOR[skill]:

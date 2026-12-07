@@ -78,3 +78,60 @@ The report ends with:
    - Manual checks for the user: switch semantics in TalkBack and VoiceOver, and the iPad layout.
    - Suggested commit: `feat: hide recipes with allergens setting`.
    - Nothing was committed.
+
+## code-review
+**User:** "Review my branch against main. We use MVI."
+
+**You:**
+1. Read the diff: 9 files.
+2. Check the pattern on 3 untouched screens. `Pattern: MVI. Evidence: HomeStore has a single UiState, a sealed Intent, and a pure reduce()`.
+3. Review each changed file, verify each candidate, and drop 4.
+
+```
+Pattern: MVI (HomeStore, SearchStore, ProfileStore)   Verdict: Request changes
+Blockers 1 · Major 2 · Minor 1 · Nits 0   (dropped during verification: 4)
+
+| # | Severity | File:line | Category | Finding | Suggested fix |
+| 1 | Blocker | RecipeStore.kt:58 | Correctness | `catch (e: Exception)` swallows CancellationException, so leaving the screen mid-load shows an error toast | rethrow CancellationException |
+| 2 | Major | RecipeStore.kt:71 | Pattern | reduce() calls analytics.log() (reducer not pure) | move to the effect handler |
+| 3 | Major | RecipeScreen.kt:120 | Pattern | composable filters the list by diet (logic in view) | add filtered list to UiState |
+| 4 | Minor | RecipeStore.kt:30 | Pattern | public `fun refresh()` bypasses onIntent() | make it Intent.Refresh |
+```
+The reply ends with code suggestions for #1–#3, and notes what's done well: exhaustive `when` over Intent, and reducer tests for the new states.
+
+## test-writer
+**User:** "Write unit tests for RecipeListViewModel, covering loading, error and empty states."
+
+**You:**
+1. Read the ViewModel and its collaborators.
+2. Copy the style of `HomeViewModelTest`: `kotlin.test`, `StandardTestDispatcher`, and the existing `FakeRecipeRepository` (extended with a `failWith` option).
+3. Write 6 tests in `commonTest`: loading → content, network error → Error with retry, empty → Empty, retry recovers, diet filter applied, and a stale response ignored after a new query.
+4. Run `:shared:testAndroidHostTest --tests "*.RecipeListViewModelTest"`, then the iOS task. Total 212 → 218.
+5. Prove the tests can fail by inverting the empty-check in production code. The test goes red, then restore it.
+
+Defect found: retrying after an error never clears `isRefreshing`. The failing assertion is reported with the suspected `RecipeListViewModel.kt:94`, and the production code is left unchanged.
+
+## security-check
+**User:** "Run a security check before we release."
+
+**You:** inventory the entry points, storage, SDKs, the backend rules and the release config. Check all the MASVS categories, then write `security-report.md`. **Verdict: ship after fixes.** 1 critical, 2 high, 3 medium, 2 low.
+1. **Critical (STORAGE / secrets):** a payment-provider *live secret key* is in git history (`commit a1b2c3`, `config/Keys.kt`, now deleted). Masked: `sk_live_…9f2Q`. **Rotate it now.** Deleting it from the tree isn't enough.
+2. **High (backend):** `firestore.rules:40` allows unauthenticated writes to `recipe_ratings`, which the app shows as trusted scores.
+3. **High (STORAGE):** the auth refresh token is stored in DataStore on Android and in `NSUserDefaults` on iOS. Move it to Keystore/Keychain through an `expect`/`actual` `SecureStore`.
+
+The report also lists the Ktor `LogLevel.ALL` setting in release, the privacy-label mismatch (analytics sends an email hash), and positive controls: TLS only, and R8 on.
+
+## code-coverage
+**User:** "What's our coverage, and where are we most at risk?"
+
+**You:** Kover isn't configured. With approval, add the plugin to `libs.versions.toml` and `shared/build.gradle.kts`, excluding `*_Impl`, `ComposableSingletons*`, `*.di.*` and previews. Run `koverXmlReport`: **line 54%, branch 41%** (JVM tests only; iOS isn't measured).
+
+Top risky gaps:
+
+| # | Class | Line | Branch | Why it matters |
+|---|---|---|---|---|
+| 1 | `data/sync/OutboxSyncer` | 22% | 10% | Offline writes. Changed 14 times in 6 months, and 3 fix commits. |
+| 2 | `data/db/Migrations` | 0% | n/a | User data on upgrade |
+| 3 | `ui/checkout/CheckoutViewModel` | 48% | 30% | Money flow, with untested error branches |
+
+Hard to test: `ImageCache` calls `Clock.System` directly and needs an injected clock first. After approval, 7 tests are written for #1 and #3: line 54% → 61%. Proposed ratchet: `minBound(61)`, and 80% for `*.data.sync`.

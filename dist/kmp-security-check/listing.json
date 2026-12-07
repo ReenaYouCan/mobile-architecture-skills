@@ -1,0 +1,32 @@
+{
+  "name": "KMP Security Check: OWASP MASVS Audit",
+  "summary": "Audits your Kotlin Multiplatform app for leaked secrets, insecure storage and network setup, and open backend rules before release.",
+  "features": [
+    "Finds leaked keys in your code and git history, without ever showing their values",
+    "Checks token and data storage on both Android and iOS",
+    "Reviews network security, deep links, exported components and WebViews",
+    "Audits Firestore or Supabase rules the app relies on",
+    "Compares what your code collects with your store privacy labels",
+    "Gives a ship / fix-first verdict with each issue, its risk and the fix"
+  ],
+  "price": 7,
+  "keywords": [
+    "mobile security",
+    "owasp masvs",
+    "kotlin multiplatform",
+    "kmp",
+    "security audit",
+    "secrets scan",
+    "firestore rules",
+    "android security",
+    "ios security",
+    "privacy"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project",
+    "Git"
+  ],
+  "known_limitations": "A static review of code and config. It doesn't attack live servers, run a penetration test or decompile binaries. Server code outside the repo isn't covered. It names known vulnerable dependency versions only when sure, and otherwise recommends a dependency scanner.",
+  "sample_input": "Run a security check before we release to the App Store and Play Store.",
+  "version": "1.0"
+}

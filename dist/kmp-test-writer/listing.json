@@ -1,0 +1,36 @@
+{
+  "name": "KMP Test Writer: Unit, ViewModel and UI Tests",
+  "summary": "Writes real unit, ViewModel and UI tests for your Kotlin Multiplatform app in your project's own style, and runs them green.",
+  "features": [
+    "Writes unit, ViewModel, presenter or reducer, and Compose UI tests",
+    "Copies your existing test style and reuses your fakes and helpers",
+    "Covers errors, empty states and edge cases, not just the happy path",
+    "Runs the tests and proves the key ones can actually fail",
+    "Never weakens a test to make it pass: it reports real bugs instead",
+    "Keeps tests safe for iOS (Kotlin/Native) as well as Android"
+  ],
+  "price": 7,
+  "keywords": [
+    "kotlin multiplatform",
+    "kmp",
+    "unit tests",
+    "ui tests",
+    "viewmodel tests",
+    "compose ui test",
+    "test automation",
+    "tdd",
+    "kotlin test",
+    "coroutines test"
+  ],
+  "requirements": [
+    "Kotlin Multiplatform project",
+    "JDK + Gradle"
+  ],
+  "optional_requirements": [
+    "macOS + Xcode (iOS tests)",
+    "Android emulator (instrumented UI tests)"
+  ],
+  "known_limitations": "It won't add new test libraries without asking. Instrumented Android UI tests need an emulator, and iOS tests need macOS with Xcode. It doesn't change production code: it reports defects instead.",
+  "sample_input": "Write unit tests for RecipeListViewModel, covering loading, error and empty states.",
+  "version": "1.0"
+}

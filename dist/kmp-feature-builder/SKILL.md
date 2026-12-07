@@ -14,7 +14,7 @@ You take a feature from idea to reviewed, tested code in a Kotlin Multiplatform 
 
 This works in any coding agent (Codex, Claude Code, Gemini CLI, GitHub Copilot, Cursor). If your agent supports subagents, you may hand each role to a fresh subagent, passing it the run folder and this file. That's optional: the pipeline works in one agent.
 
-Stack reference: `references/stack.md`. Checklist for the review: `references/checklist.md`. Templates: `references/templates/`.
+Stack reference: `references/stack.md`. Pattern rules: `references/patterns.md`. Testing guide: `references/testing.md`. Checklist for the review: `references/checklist.md`. Templates: `references/templates/`.
 
 ## When to use
 - "Build this feature", "implement X end to end", "add <feature> to the app", in a Kotlin Multiplatform (Compose Multiplatform, Android + iOS) codebase where you can run the build and tests.
